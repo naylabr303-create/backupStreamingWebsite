@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spectra — Início</title>
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===========================
+       RESET & BASE
+       =========================== */
+    :root{
+      --bg-900: #030409;
+      --bg-800: #0b0f17;
+      --panel: rgba(255,255,255,0.03);
+      --accent: #00bfff;
+      --accent-2: #0066ff;
+      --muted: #9aa6b2;
+      --glass: rgba(255,255,255,0.03);
+      --card-radius: 12px;
+      --elev: 0 10px 30px rgba(2,6,23,0.6);
+      --focus: 0 0 0 4px rgba(0,191,255,0.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0,40,80,0.35), transparent 10%),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(0,0,0,0.6), transparent 10%),
+                  var(--bg-900);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-y: auto;
+      line-height:1.35;
+    }
+
+
+    /* MAIN LAYOUT */
+    .app {
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+
+    /* ===========================
+       HEADER / NAVBAR
+       =========================== */
+    .navbar{
+      position:sticky;
+      top:0;
+      z-index:60;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 40px;
+      gap:20px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.12));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+    }
+
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+
+    .logo {
+      width:44px;
+      height:44px;
+      border-radius:8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      color:#00202b;
+      font-size:18px;
+      box-shadow: 0 6px 20px rgba(0,102,255,0.18);
+    }
+
+
+    .brand h1{
+      font-size:20px;
+      margin:0;
+      letter-spacing:0.6px;
+    }
+
+
+    .nav-links{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-left:20px;
+    }
+
+
+    .nav-links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:8px;
+    }
+
+
+    .nav-links a:hover{color:var(--accent)}
+
+
+    .nav-center{
+      margin-left:30px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+
+    .search {
+      position:relative;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+
+    .search input{
+      width:260px;
+      max-width:40vw;
+      background: rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.04);
+      padding:10px 12px;
+      border-radius:12px;
+      color:inherit;
+      outline:none;
+      transition: box-shadow .18s ease, width .25s ease;
+    }
+
+
+    .search input:focus{
+      box-shadow:var(--focus);
+      width:340px;
+    }
+
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+
+    .btn-ghost{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      padding:8px 12px;
+      border-radius:10px;
+      color:var(--muted);
+      cursor:pointer;
+      font-weight:700;
+    }
+
+
+    .btn-ghost:hover{color:var(--accent)}
+
+
+    .profile {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      cursor:pointer;
+    }
+
+
+    .profile img{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,0.06);
+      background:#111;
+    }
+
+
+    /* ===========================
+       BANNER / HERO
+       =========================== */
+    .hero {
+      position:relative;
+      margin-top:12px;
+      width:100%;
+      min-height:58vh;
+      display:flex;
+      align-items:flex-end;
+      border-bottom-left-radius:12px;
+      border-bottom-right-radius:12px;
+      overflow:hidden;
+    }
+
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.6) 10%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.75) 100%);
+      z-index:1;
+    }
+
+
+    .hero-media{
+      position:absolute;
+      inset:0;
+      background-image: url('https://m.media-amazon.com/images/S/pv-target-images/513ec25011e3559ddd141c3f1f9776d6fab92dbb48a075b8f1c3c4b62c2a01f0.jpg');
+      background-size:cover;
+      background-position:center;
+      transform: scale(1.03);
+      filter:brightness(0.45) contrast(1.03);
+      z-index:0;
+    }
+
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      padding:48px 60px;
+      max-width:1180px;
+      margin:auto;
+      display:flex;
+      gap:50px;
+      align-items:flex-end;
+    }
+
+
+    .hero-left{
+      max-width:720px;
+      color: #f2f8ff;
+    }
+
+
+    .eyebrow{
+      display:inline-block;
+      background: linear-gradient(90deg, rgba(0,191,255,0.12), rgba(0,150,255,0.06));
+      color:var(--accent);
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:700;
+      margin-bottom:18px;
+      font-size:13px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+
+    .hero-title{
+      font-size:44px;
+      margin:8px 0 14px;
+      line-height:1.02;
+      font-weight:800;
+      letter-spacing:-0.6px;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+
+    .hero-desc{
+      color:var(--muted);
+      font-size:16px;
+      margin-bottom:20px;
+      max-width:66ch;
+    }
+
+
+    .hero-ctas{
+      display:flex;
+      gap:12px;
+      margin-top:10px;
+      align-items:center;
+    }
+
+
+    .btn-primary{
+      background: linear-gradient(90deg,var(--accent-2),var(--accent));
+      color:black;
+      padding:12px 20px;
+      border-radius:10px;
+      border:none;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow: 0 10px 30px rgba(0,120,255,0.18);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+
+
+    .btn-primary:hover{ transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,160,255,0.18); }
+
+
+    .btn-secondary{
+      background: rgba(255,255,255,0.04);
+      color: #dbeefe;
+      padding:10px 16px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.03);
+      cursor:pointer;
+      font-weight:700;
+    }
+
+
+    .hero-meta{
+      margin-top:14px;
+      display:flex;
+      gap:18px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+
+    /* small poster */
+    .poster{
+      width:220px;
+      min-width:220px;
+      border-radius:12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+      overflow:hidden;
+      transform: translateY(-20px);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+
+    .poster img{width:100%; height:100%; display:block; object-fit:cover}
+
+
+    /* ===========================
+       CATEGORIAS (badges/cards)
+       =========================== */
+    .categories{
+      margin-top:28px;
+      display:flex;
+      gap:14px;
+      padding:18px 60px;
+      max-width:1180px;
+      margin-left:auto;
+      margin-right:auto;
+      align-items:center;
+      overflow:hidden;
+    }
+
+
+    .category-card{
+      min-width:160px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:28px;
+      text-align:center;
+      box-shadow:var(--elev);
+      border:1px solid rgba(255,255,255,0.03);
+      transition: transform .18s ease;
+      cursor:pointer;
+    }
+
+
+    .category-card:hover{ transform: translateY(-8px) scale(1.02) }
+
+
+    .category-card h3{ margin:0; color:#fff; font-size:18px; font-weight:700; }
+
+
+    /* ===========================
+       SECTIONS + CAROUSEL
+       =========================== */
+    .section{
+      margin-top:28px;
+      padding:18px 60px;
+      max-width:1200px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+
+    .section h2{
+      font-size:18px;
+      font-weight:700;
+      margin:0 0 12px 0;
+      color:#e9f5ff;
+    }
+
+
+    .row {
+      position:relative;
+      display:flex;
+      gap:14px;
+      overflow:hidden;
+      align-items:center;
+    }
+
+
+    .carousel-track {
+      display:flex;
+      gap:12px;
+      transition: transform .45s cubic-bezier(.22,.9,.24,1);
+      will-change: transform;
+      padding-bottom:8px;
+    }
+
+
+    .card {
+      width:220px;
+      min-width:220px;
+      height:124px;
+      border-radius:10px;
+      overflow:hidden;
+      background: linear-gradient(180deg, rgba(16,22,30,0.9), rgba(12,15,20,0.9));
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      position:relative;
+      cursor:pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+
+    .card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+
+    .card:hover{ transform: translateY(-8px) scale(1.03); box-shadow: 0 30px 60px rgba(0,0,0,0.6) }
+
+
+    /* overlay info on hover */
+    .card .meta {
+      position:absolute;
+      left:12px;
+      bottom:12px;
+      right:12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      opacity:0;
+      transform: translateY(6px);
+      transition: all .18s ease;
+    }
+
+
+    .card:hover .meta{ opacity:1; transform: translateY(0) }
+
+
+    .card .meta .title{ font-size:13px; font-weight:800; color:white; text-shadow:0 6px 18px rgba(0,0,0,0.6) }
+    .card .meta .badge{ background: rgba(0,191,255,0.12); color:var(--accent); padding:6px 8px; border-radius:6px; font-weight:700; font-size:12px; border:1px solid rgba(255,255,255,0.03) }
+
+
+    /* nav arrows */
+    .arrow {
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      background: rgba(2,6,23,0.6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      color:var(--accent);
+      border:1px solid rgba(255,255,255,0.04);
+      z-index:8;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .arrow:hover{ transform:translateY(-50%) scale(1.06); background: rgba(2,6,23,0.75) }
+
+
+    .arrow.left{ left: 12px }
+    .arrow.right{ right: 12px }
+
+
+    /* ===========================
+       LARGE CARD (featured row)
+       =========================== */
+    .large-card{
+      display:flex;
+      gap:14px;
+      padding:18px 60px;
+      align-items:center;
+      max-width:1200px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+
+    .large-card .thumb{
+      width:360px;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+
+    .large-card .info {
+      flex:1;
+      padding:20px;
+      color:var(--muted);
+    }
+
+
+    .large-card h3{
+      font-size:20px;
+      color:#e9f5ff;
+      margin-top:0;
+    }
+
+
+    /* ===========================
+       MODAL PLAYER
+       =========================== */
+    .modal {
+      position:fixed;
+      inset:0;
+      display:none;
+      z-index:120;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,0.8);
+      padding:30px;
+    }
+
+
+    .modal.open{ display:flex }
+
+
+    .player {
+      width:100%;
+      max-width:1100px;
+      height:60vh;
+      background:#000;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+      border:1px solid rgba(255,255,255,0.03);
+      position:relative;
+    }
+
+
+    .player .close{
+      position:absolute;
+      top:12px;
+      right:12px;
+      z-index:10;
+      background: rgba(255,255,255,0.04);
+      border-radius:8px;
+      color:var(--accent);
+      padding:8px 10px;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+
+    .player .fake-video{
+      width:100%;
+      height:100%;
+      background:linear-gradient(90deg, rgba(0,100,255,0.08), rgba(0,0,0,0.6));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:rgba(255,255,255,0.85);
+      font-size:18px;
+      font-weight:700;
+    }
+
+
+    /* ===========================
+       FOOTER
+       =========================== */
+    footer.site-footer{
+      margin-top:60px;
+      padding:30px 60px;
+      border-top:1px solid rgba(255,255,255,0.03);
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+
+    footer .links{ display:flex; gap:18px; align-items:center }
+
+
+    /* ===========================
+       RESPONSIVE
+       =========================== */
+    @media (max-width: 1024px){
+      .hero-title{ font-size:36px }
+      .poster{ display:none }
+      .category-card{ min-width:140px; padding:20px }
+      .card{ width:200px; min-width:200px }
+    }
+    @media (max-width: 700px){
+      .navbar{ padding:12px 18px }
+      .nav-links{ display:none }
+      .search input{ width:120px }
+      .hero{ min-height:48vh }
+      .hero-content{ padding:28px 20px; gap:18px }
+      .hero-title{ font-size:28px }
+      .hero-desc{ display:none }
+      .categories{ padding:12px 16px; gap:10px; overflow:auto }
+      .section{ padding:12px 16px }
+      .card{ width:140px; min-width:140px; height:92px }
+      .carousel-track{ gap:10px }
+      .large-card{ flex-direction:column; align-items:flex-start; gap:12px; padding:12px 16px }
+      .large-card .thumb{ width:100%; height:200px }
+      footer.site-footer{ flex-direction:column; gap:12px; align-items:flex-start }
+    }
+
+
+    /* small polish */
+    .muted { color: var(--muted) }
+    .sr-only{ position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; border:0!important }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- NAVBAR -->
+    <header class="navbar" role="banner">
+      <div class="brand" aria-label="StreamPro brand">
+        <div class="logo" aria-hidden="true">SP</div>
+        <div>
+          <h1 style="margin:0;font-size:16px">StreamPro+</h1>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Cinema & Séries</div>
+        </div>
+      </div>
+
+
+      <div style="display:flex;align-items:center;gap:18px">
+        <nav class="nav-links" role="navigation" aria-label="Main menu">
+          <a href="#" aria-current="page">Início</a>
+          <a href="#">Buscar</a>
+          <a href="#">Minha Lista</a>
+          <a href="#">Filmes</a>
+          <a href="#">Séries</a>
+        </nav>
+
+
+        <div class="nav-center">
+          <div class="search" role="search" aria-label="Buscar">
+            <input id="searchInput" placeholder="Pesquisar filmes, séries..." aria-label="Pesquisar">
+          </div>
+        </div>
+      </div>
+
+
+      <div class="actions" aria-hidden="false">
+        <button class="btn-ghost" onclick="openProfileMenu()">PERFIS</button>
+        <div class="profile" tabindex="0" title="Abrir perfil">
+          <img src="https://i.pravatar.cc/100?img=47" alt="Avatar perfil">
+        </div>
+      </div>
+    </header>
+
+
+    <!-- HERO / BANNER -->
+    <section class="hero" aria-label="Destaque principal">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-left">
+          <div class="eyebrow">Filme em Destaque</div>
+          <h2 class="hero-title">Che 2: A Guerrilha</h2>
+          <p class="hero-desc">Em 1967, com poucas tropas e recursos, além de uma saúde fraca, Che e diversos voluntários cubanos levantaram uma pequena guerrilha para derrotar o movimento militar boliviano e assim espalhar a revolução no país.</p>
+
+
+          <div class="hero-ctas">
+            <button class="btn-primary" id="playBtn" title="Assistir agora">Assistir agora ▶</button>
+            <button class="btn-secondary" id="addWatchlist">+ Minha Lista</button>
+            <div style="display:flex;align-items:center;gap:12px;margin-left:12px;color:var(--muted);font-size:13px">
+              <span>2h 14m</span>
+              <span>•</span>
+              <span>2025</span>
+            </div>
+          </div>
+
+
+          <div class="hero-meta">
+            <div><strong>Classificação:</strong> 14+</div>
+            <div><strong>Gêneros:</strong> Ação • Ficção • Aventura</div>
+            <div><strong>Idioma:</strong> Português / Inglês</div>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <div class="categories" aria-label="Categorias">
+      <div class="category-card" tabindex="0">
+        <h3>StreamPro</h3>
+      </div>
+      <div class="category-card" tabindex="0">
+        <h3>Pixar</h3>
+      </div>
+      <div class="category-card" tabindex="0">
+        <h3>Marvel</h3>
+      </div>
+      <div class="category-card" tabindex="0">
+        <h3>Star Galaxy</h3>
+      </div>
+      <div class="category-card" tabindex="0">
+        <h3>Nature+</h3>
+      </div>
+    </div>
+
+
+    <!-- SECTIONS / CAROUSELS (repetir vários para complexidade) -->
+    <main>
+      <!-- ROW 1 -->
+      <section class="section" aria-label="Populares">
+        <h2>Populares</h2>
+        <div class="row" data-row="populares">
+          <div class="arrow left" data-action="prev" data-row="populares" aria-label="Anterior">◀</div>
+          <div class="carousel-track" role="list" id="track-populares">
+            <!-- cards (muitos para scroll) -->
+            <article class="card" role="listitem" tabindex="0" data-title="Interestelar" data-src="https://m.media-amazon.com/images/I/91kFYg4fX3L._AC_SL1500_.jpg">
+              <img src="https://m.media-amazon.com/images/I/91kFYg4fX3L._AC_SL1500_.jpg" alt="Interestelar">
+              <div class="meta">
+                <div class="title">Interestelar</div>
+                <div class="badge">Sci-Fi</div>
+              </div>
+            </article>
+            
+            <article class="card" role="listitem" tabindex="0" data-title="Corra!" data-src="https://m.media-amazon.com/images/I/81MZP7Bfw-L._AC_SL1500_.jpg">
+              <img src="https://m.media-amazon.com/images/I/81MZP7Bfw-L._AC_SL1500_.jpg" alt="Corra!">
+              <div class="meta">
+                <div class="title">Corra!</div>
+                <div class="badge">Suspense</div>
+              </div>
+            </article>
+            
+            <article class="card" role="listitem" tabindex="0" data-title="Velozes e Furiosos 10" data-src="https://m.media-amazon.com/images/I/71l8VYzXx7L._AC_SL1500_.jpg">
+              <img src="https://m.media-amazon.com/images/I/71l8VYzXx7L._AC_SL1500_.jpg" alt="Velozes e Furiosos 10">
+              <div class="meta">
+                <div class="title">Velozes e Furiosos 10</div>
+                <div class="badge">Ação</div>
+              </div>
+            </article>
+            
+            <article class="card" role="listitem" tabindex="0" data-title="A Forma da Água" data-src="https://m.media-amazon.com/images/I/71cH3zTXb5L._AC_SL1200_.jpg">
+              <img src="https://m.media-amazon.com/images/I/71cH3zTXb5L._AC_SL1200_.jpg" alt="A Forma da Água">
+              <div class="meta">
+                <div class="title">A Forma da Água</div>
+                <div class="badge">Drama</div>
+              </div>
+            </article>
+            
+            <article class="card" role="listitem" tabindex="0" data-title="O Poderoso Chefão" data-src="https://m.media-amazon.com/images/I/71xZ5e7gG-L._AC_SL1000_.jpg">
+              <img src="https://m.media-amazon.com/images/I/71xZ5e7gG-L._AC_SL1000_.jpg" alt="O Poderoso Chefão">
+              <div class="meta">
+                <div class="title">O Poderoso Chefão</div>
+                <div class="badge">Clássico</div>
+              </div>
+            </article>
+            
+            <article class="card" role="listitem" tabindex="0" data-title="Avatar: O Caminho da Água" data-src="https://m.media-amazon.com/images/I/81P3v5hTStL._AC_SL1500_.jpg">
+              <img src="https://m.media-amazon.com/images/I/81P3v5hTStL._AC_SL1500_.jpg" alt="Avatar: O Caminho da Água">
+              <div class="meta">
+                <div class="title">Avatar: O Caminho da Água</div>
+                <div class="badge">Aventura</div>
+              </div>
+            </article>
+            
+            <article class="card" role="listitem" tabindex="0" data-title="Missão: Impossível - Acerto de Contas" data-src="https://m.media-amazon.com/images/I/81cbT8zVLwL._AC_SL1500_.jpg">
+              <img src="https://m.media-amazon.com/images/I/81cbT8zVLwL._AC_SL1500_.jpg" alt="Missão: Impossível - Acerto de Contas">
+              <div class="meta">
+                <div class="title">Missão: Impossível - Acerto de Contas</div>
+                <div class="badge">Ação</div>
+              </div>
+            </article>
+            
+            <article class="card" role="listitem" tabindex="0" data-title="Doutor Estranho no Multiverso da Loucura" data-src="https://m.media-amazon.com/images/I/81HREKVu6DL._AC_SL1500_.jpg">
+              <img src="https://m.media-amazon.com/images/I/81HREKVu6DL._AC_SL1500_.jpg" alt="Doutor Estranho no Multiverso da Loucura">
+              <div class="meta">
+                <div class="title">Doutor Estranho no Multiverso da Loucura</div>
+                <div class="badge">Fantasia</div>
+              </div>
+            </article>
+            
+
+
+          </div> <!-- /.carousel-track -->
+          <div class="arrow right" data-action="next" data-row="populares" aria-label="Próximo">▶</div>
+        </div>
+      </section>
+
+
+      <!-- ROW 2 -->
+      <section class="section" aria-label="Recomendados para você">
+        <h2>Recomendados para você</h2>
+        <div class="row" data-row="recomendados">
+          <div class="arrow left" data-action="prev" data-row="recomendados">◀</div>
+          <div class="carousel-track" id="track-recomendados">
+            <!-- cards -->
+            <article class="card" tabindex="0" data-title="Naquele Fim de Semana">
+              <img src="https://i.ytimg.com/vi/cawPxE-vBGs/maxresdefault.jpg" alt="Naquele Fim de Semanao">
+              <div class="meta">
+                <div class="title">Naquele Fim de Semana</div>
+                <div class="badge">Thriller</div>
+              </div>
+            </article>
+
+
+            <article class="card" tabindex="0" data-title="Missão Impossível – Efeito Fallout">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROvFRS0GR51r3ePZoT63lEc1HGIOWVi99DQg&s" alt="Missão Impossível – Efeito Fallout">
+  <div class="meta">
+    <div class="title">Missão Impossível – Efeito Fallout</div>
+    <div class="badge">Ação</div>
+  </div>
+</article>
+
+<article class="card" tabindex="0" data-title="O Código Da Vinci">
+  <img src="https://http2.mlstatic.com/D_NQ_NP_962353-MLA87712336515_072025-B.webp" alt="O Código Da Vinci">
+  <div class="meta">
+    <div class="title">O Código Da Vinci</div>
+    <div class="badge">Suspense</div>
+  </div>
+</article>
+
+<article class="card" tabindex="0" data-title="Planeta Terra II">
+  <img src="https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/a6b12de9-2c86-4664-816c-4da7b30b8ed0/90931f63-3b18-11f0-b9dc-12119106e6a1?host=wbd-images.prod-vod.h264.io&partner=beamcom" alt="Planeta Terra II">
+  <div class="meta">
+    <div class="title">Planeta Terra II</div>
+    <div class="badge">Documentário</div>
+  </div>
+</article>
+
+<article class="card" tabindex="0" data-title="Invocação do Mal">
+  <img src="https://i.ytimg.com/vi/cQO7vw-CnBo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAxLV0ufRTsPlq-kzRzb8Gg2O6jyw" alt="Invocação do Mal">
+  <div class="meta">
+    <div class="title">Invocação do Mal</div>
+    <div class="badge">Terror</div>
+  </div>
+</article>
+
+<article class="card" tabindex="0" data-title="Interestelar">
+  <img src="https://m.media-amazon.com/images/S/pv-target-images/144718a9727062e06b9ebb1e1e7cc389d6eb2a6732dff8ae688c6487eebbdef8.jpg" alt="Interestelar">
+  <div class="meta">
+    <div class="title">Interestelar</div>
+    <div class="badge">Ficção Científica</div>
+  </div>
+</article>
+
+
+          </div>
+          <div class="arrow right" data-action="next" data-row="recomendados">▶</div>
+        </div>
+      </section>
+
+
+      <!-- LARGE FEATURE ROW -->
+      <section class="large-card" aria-label="Em destaque">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1542204625-9bdbf7f9a67a?auto=format&fit=crop&w=1200&q=80" alt="Em destaque" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div class="info">
+          <h3>Documentário: O Mundo em Foco</h3>
+          <p style="margin:8px 0;color:var(--muted)">Uma série documental que explora biomas, culturas e a ciência por trás das grandes mudanças do planeta. Episódios novos toda semana.</p>
+          <div style="display:flex;gap:10px;margin-top:12px;align-items:center">
+            <button class="btn-primary" onclick="openPlayer('Documentário: O Mundo em Foco')">Assistir</button>
+            <button class="btn-secondary">+ Minha Lista</button>
+            <span style="color:var(--muted)">Episódios: 8 • 45m</span>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ROW 3 (kids) -->
+      <section class="section" aria-label="Para crianças">
+        <h2>Para crianças</h2>
+        <div class="row" data-row="kids">
+          <div class="arrow left" data-action="prev" data-row="kids">◀</div>
+          <div class="carousel-track" id="track-kids">
+            <article class="card" tabindex="0" data-title="Fazendinha Feliz">
+              <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Fazendinha Feliz">
+              <div class="meta"><div class="title">Fazendinha Feliz</div><div class="badge">Kids</div></div>
+            </article>
+            <article class="card" tabindex="0" data-title="Robôs e Amigos">
+              <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=800&q=80" alt="Robôs e Amigos">
+              <div class="meta"><div class="title">Robôs e Amigos</div><div class="badge">Kids</div></div>
+            </article>
+            <article class="card" tabindex="0" data-title="Aventuras no Bosque">
+              <img src="https://images.unsplash.com/photo-1501601963916-8d2a5f29b6c9?auto=format&fit=crop&w=800&q=80" alt="Aventuras no Bosque">
+              <div class="meta"><div class="title">Aventuras no Bosque</div><div class="badge">Kids</div></div>
+            </article>
+            <article class="card" tabindex="0" data-title="Hora do Desenho">
+              <img src="https://images.unsplash.com/photo-1533779184768-1c2f6b9b0f9b?auto=format&fit=crop&w=800&q=80" alt="Hora do Desenho">
+              <div class="meta"><div class="title">Hora do Desenho</div><div class="badge">Kids</div></div>
+            </article>
+          </div>
+          <div class="arrow right" data-action="next" data-row="kids">▶</div>
+        </div>
+      </section>
+
+
+      <!-- ROW 4 -->
+      <section class="section" aria-label="Lançamentos">
+        <h2>Lançamentos</h2>
+        <div class="row" data-row="lancamentos">
+          <div class="arrow left" data-action="prev" data-row="lancamentos">◀</div>
+          <div class="carousel-track" id="track-lancamentos">
+            <!-- ...cards -->
+            <article class="card" tabindex="0" data-title="O Último Adeus">
+              <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=800&q=80" alt="O Último Adeus">
+              <div class="meta"><div class="title">O Último Adeus</div><div class="badge">Lançamento</div></div>
+            </article>
+            <article class="card" tabindex="0" data-title="Vórtice">
+              <img src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?auto=format&fit=crop&w=800&q=80" alt="Vórtice">
+              <div class="meta"><div class="title">Vórtice</div><div class="badge">Lançamento</div></div>
+            </article>
+            <article class="card" tabindex="0" data-title="Sombras do Passado">
+              <img src="https://images.unsplash.com/photo-1549887534-63f2a6fae1a5?auto=format&fit=crop&w=800&q=80" alt="Sombras do Passado">
+              <div class="meta"><div class="title">Sombras do Passado</div><div class="badge">Lançamento</div></div>
+            </article>
+            <article class="card" tabindex="0" data-title="O Resgate">
+              <img src="https://images.unsplash.com/photo-1533779184768-1c2f6b9b0f9b?auto=format&fit=crop&w=800&q=80" alt="O Resgate">
+              <div class="meta"><div class="title">O Resgate</div><div class="badge">Lançamento</div></div>
+            </article>
+          </div>
+          <div class="arrow right" data-action="next" data-row="lancamentos">▶</div>
+        </div>
+      </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="links">
+        <a href="#" style="color:var(--muted);text-decoration:none">Ajuda</a>
+        <a href="#" style="color:var(--muted);text-decoration:none">Termos</a>
+        <a href="#" style="color:var(--muted);text-decoration:none">Privacidade</a>
+      </div>
+      <div style="color:var(--muted)">© 2025 StreamPro+ — Todos os direitos reservados</div>
+    </footer>
+  </div>
+
+
+  <!-- ===========================
+       MODAL PLAYER (SIMPLES)
+       =========================== -->
+  <div id="modalPlayer" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Player">
+    <div class="player" role="document">
+      <button class="close" onclick="closePlayer()" aria-label="Fechar player">✕</button>
+      <div class="fake-video" id="playerTitle">Reproduzindo — Título</div>
+    </div>
+  </div>
+
+
+  <!-- ===========================
+       SCRIPTS (carrossel, interações)
+       =========================== -->
+  <script>
+    // Código para navegação dos carrosséis, abertura de modal e previews.
+    (function(){
+      // Helper: Selectors
+      const rows = document.querySelectorAll('.row');
+      rows.forEach(row => {
+        const track = row.querySelector('.carousel-track');
+        const left = row.querySelector('.arrow.left');
+        const right = row.querySelector('.arrow.right');
+        let index = 0;
+        const cardWidth = row.querySelector('.card') ? row.querySelector('.card').offsetWidth + 12 : 220;
+        const visible = Math.floor((window.innerWidth * 0.8) / cardWidth);
+
+
+        // on click navigation
+        left && left.addEventListener('click', () => {
+          slide(row, -1);
+        });
+        right && right.addEventListener('click', () => {
+          slide(row, +1);
+        });
+
+
+        // slide function calculates transform
+        function slide(rowEl, dir){
+          const trackEl = rowEl.querySelector('.carousel-track');
+          const cards = trackEl.children.length;
+          const step = Math.max(1, Math.floor((rowEl.offsetWidth) / cardWidth) - 1);
+          const maxIndex = Math.max(0, cards - step);
+          index = Math.min(maxIndex, Math.max(0, index + dir * step));
+          trackEl.style.transform = 'translateX(' + (-index * (cardWidth)) + 'px)';
+        }
+
+
+        // Allow arrow keys when focused
+        row.addEventListener('keydown', (e) => {
+          if(e.key === 'ArrowLeft') slide(row, -1);
+          if(e.key === 'ArrowRight') slide(row, +1);
+        });
+
+
+        // Make cards clickable to open "player"
+        track && track.addEventListener('click', (ev) => {
+          const card = ev.target.closest('.card');
+          if(!card) return;
+          const title = card.dataset.title || 'Vídeo';
+          openPlayer(title);
+        });
+
+
+        // hover preview: show image in modal small? we'll just change cursor
+        const cards = row.querySelectorAll('.card');
+        cards.forEach(c=>{
+          c.addEventListener('mouseenter', () => {
+            // could add video preview in real app
+            c.style.boxShadow = '0 40px 80px rgba(0,0,0,0.6)';
+          });
+          c.addEventListener('mouseleave', () => {
+            c.style.boxShadow = '';
+          });
+        });
+      });
+
+
+      // Play button opens player
+      const playBtn = document.getElementById('playBtn');
+      playBtn && playBtn.addEventListener('click', () => {
+        openPlayer('Star Galaxy: O Despertar');
+      });
+
+
+      // Modal functions
+      const modal = document.getElementById('modalPlayer');
+      function setModalTitle(t){
+        const el = document.getElementById('playerTitle');
+        el.textContent = 'Reproduzindo — ' + t;
+      }
+      window.openPlayer = function(title){
+        setModalTitle(title);
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+      }
+      window.closePlayer = function(){
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+      }
+
+
+      // close modal on Esc
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape') closePlayer();
+      });
+
+
+      // Search: basic filter for cards (client-side demo)
+      const searchInput = document.getElementById('searchInput');
+      if(searchInput){
+        let timeout;
+        searchInput.addEventListener('input', (e) => {
+          clearTimeout(timeout);
+          timeout = setTimeout(()=> applyFilter(e.target.value.trim()), 220);
+        });
+      }
+      function applyFilter(q){
+        const allCards = document.querySelectorAll('.card');
+        if(!q){ allCards.forEach(c=>c.style.opacity='1'); return; }
+        const low = q.toLowerCase();
+        allCards.forEach(c=>{
+          const title = (c.dataset.title || '').toLowerCase();
+          if(title.includes(low)) c.style.opacity = '1';
+          else c.style.opacity = '0.18';
+        });
+      }
+
+
+      // profile menu (mock)
+      window.openProfileMenu = function(){
+        alert('Menu de perfis — aqui você poderia trocar de usuário, ver configurações ou sair.');
+      }
+
+
+      // lazy-loading images (progressive)
+      const imgs = document.querySelectorAll('img');
+      imgs.forEach(img=>{
+        if('loading' in HTMLImageElement.prototype){
+          img.loading = 'lazy';
+        }
+      });
+
+
+      // small accessibility: focus visible outline
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Tab'){
+          document.documentElement.classList.add('show-focus');
+        }
+      });
+
+
+    })();
+  </script>
+</body>
+</html>
+
+
+

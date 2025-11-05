@@ -1,0 +1,96 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to right, #200e83, #5f5ca8);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .container {
+    background-color: rgba(0, 0, 0, 0.85);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgb(38, 0, 255);
+    text-align: center;
+    width: 340px;
+  }
+
+  .logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #00bfff;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    color: #f0f0f0;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    background-color: #333;
+    color: white;
+    text-align: center;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  button:hover {
+    transform: scale(1.03);
+  }
+
+  .btn-cadastrar {
+    background-color: #00bfff;
+    color: white;
+    font-weight: bold;
+  }
+
+  .btn-google {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    font-weight: bold;
+  }
+
+  .btn-google img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .btn-voltar {
+    background-color: #444;
+    color: white;
+  }
+
+  .footer {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #aaa;
+  }
+
+  .footer a {
+    color: #1a73e8;
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+  }
