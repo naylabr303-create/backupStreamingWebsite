@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spectra - Login</title>
+  <link rel="stylesheet" href="/sistema-login/css/login.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo">Spectra</div>
+
+    <input type="text" placeholder="Email" required>
+    <input type="password" placeholder="Senha" required>
+
+    <!-- Botão Entrar -->
+    <button class="btn-cadastrar" onclick="window.location.href=''">
+      Entrar
+    </button>
+
+    <!-- Botão Voltar -->
+    <button class="btn-voltar" onclick="window.location.href='index.html'">
+      Voltar
+    </button>
+
+    <!-- Botão de Login com Google -->
+    <div id="googleLogin" class="google-btn-wrapper" style="margin-top: 15px;"></div>
+
+    <!-- Rodapé -->
+    <div class="footer">
+      <div class="footer-links">
+        <p>Esqueceu sua senha? <a href="#">Recuperar</a></p>
+        <p>Não possui uma conta? <a href="cadastro.html">Clique aqui</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Função de callback do Google
+    function handleCredentialResponse(response) {
+      console.log("Token JWT recebido:", response.credential);
+      // Aqui você pode enviar o token para o servidor para validação
+    }
+
+    // Inicialização do botão Google
+    window.onload = function () {
+      google.accounts.id.initialize({
+        client_id: "SEU_CLIENT_ID_DO_GOOGLE_AQUI.apps.googleusercontent.com",
+        callback: handleCredentialResponse
+      });
+
+      google.accounts.id.renderButton(
+        document.getElementById("googleLogin"),
+        {
+          theme: "outline",
+          size: "large",
+          text: "continue_with",
+          shape: "pill"
+        }
+      );
+
+      google.accounts.id.prompt();
+    };
+  </script>
+
+</body>
+</html>
